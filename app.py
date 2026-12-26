@@ -127,10 +127,10 @@ with t4:
                                  "service_rating", "wait_time_minutes", "meal_type", "day_of_week",
                                  "customer_type", "special_occasion", "weather"]])
     fb = ("<b>Built-in summary:</b><br>"
-          + " · ".join(f"avg tip {df['tip_amount'].mean():.2f} € ({df['tip_percentage'].mean():.1f}%)",
-                       f"best day: {df.groupby('day_of_week')['tip_percentage'].mean().idxmax()}",
-                       f"strongest numeric driver: {df[['total_bill','party_size','service_rating','wait_time_minutes','tip_amount']].corr()['tip_amount'].drop('tip_amount').idxmax()}",
-                       f"{len(df):,} transactions"))
+          + " · ".join((f"avg tip {df['tip_amount'].mean():.2f} € ({df['tip_percentage'].mean():.1f}%)",
+                        f"best day: {df.groupby('day_of_week')['tip_percentage'].mean().idxmax()}",
+                        f"strongest numeric driver: {df[['total_bill','party_size','service_rating','wait_time_minutes','tip_amount']].corr()['tip_amount'].drop('tip_amount').idxmax()}",
+                        f"{len(df):,} transactions")))
     ai.ai_tab(ctx, fb, "tip")
 
 with t5:
